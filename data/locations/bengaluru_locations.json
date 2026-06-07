@@ -1,0 +1,87 @@
+[
+  {
+    "name_en": "Indiranagar",
+    "name_hi": "इंदिरानगर",
+    "name_kn": "ಇಂದಿರಾನಗರ",
+    "aliases": ["Ward-72", "East Zone", "BESCOM-East"],
+    "type": "locality",
+    "department_scope": "BBMP",
+    "office_name": "BBMP East Zonal Office",
+    "office_address": "Old Madras Road, Bengaluru",
+    "helpline": "1533",
+    "phone": "1533",
+    "email": "contact.central@bbmp.gov.in",
+    "portal_url": "https://bbmp.gov.in/"
+  },
+  {
+    "name_en": "Jayanagar",
+    "name_hi": "जयनगर",
+    "name_kn": "ಜಯನಗರ",
+    "aliases": ["Ward-153", "South Zone", "BESCOM-South"],
+    "type": "locality",
+    "department_scope": "BESCOM",
+    "office_name": "BESCOM South O&M Subdivision",
+    "office_address": "4th Block, Jayanagar, Bengaluru",
+    "helpline": "1912",
+    "phone": "080-22221100",
+    "email": "customercare@bescom.in",
+    "portal_url": "https://bescom.karnataka.gov.in/"
+  },
+  {
+    "name_en": "Koramangala",
+    "name_hi": "कोरमंगला",
+    "name_kn": "ಕೋರಮಂಗಲ",
+    "aliases": ["Ward-151", "South East Zone"],
+    "type": "locality",
+    "department_scope": "BWSSB",
+    "office_name": "BWSSB South East Division",
+    "office_address": "Koramangala Service Road, Bengaluru",
+    "helpline": "1916",
+    "phone": "080-25587100",
+    "email": "cm@bwssb.kar.nic.in",
+    "portal_url": "https://bwssb.karnataka.gov.in/"
+  },
+  {
+    "name_en": "Mahadevapura",
+    "name_hi": "महादेवपुरा",
+    "name_kn": "ಮಹದೇವಪುರ",
+    "aliases": ["Ward-83", "East Zone"],
+    "type": "ward",
+    "department_scope": "BBMP",
+    "office_name": "BBMP Mahadevapura Zone Office",
+    "office_address": "Mahadevapura Main Road, Bengaluru",
+    "helpline": "1533",
+    "phone": "080-22975800",
+    "email": "contact.central@bbmp.gov.in",
+    "portal_url": "https://bbmp.gov.in/"
+  },
+  {
+    "name_en": "Malleshwaram",
+    "name_hi": "मल्लेश्वरम",
+    "name_kn": "ಮಲ್ಲೇಶ್ವರಂ",
+    "aliases": ["Malleswaram", "Ward-27", "West Zone"],
+    "type": "locality",
+    "department_scope": "BWSSB",
+    "office_name": "BWSSB West Division Office",
+    "office_address": "Malleshwaram, Bengaluru",
+    "helpline": "1916",
+    "phone": "080-23341700",
+    "email": "cm@bwssb.kar.nic.in",
+    "portal_url": "https://bwssb.karnataka.gov.in/"
+  },
+  {
+    "name_en": "Yeshwanthpur",
+    "name_hi": "यशवंतपुर",
+    "name_kn": "ಯಶವಂತಪುರ",
+    "aliases": ["Ward-37", "West Zone", "BESCOM-West"],
+    "type": "locality",
+    "department_scope": "BESCOM",
+    "office_name": "BESCOM West O&M Subdivision",
+    "office_address": "Yeshwanthpur Circle, Bengaluru",
+    "helpline": "1912",
+    "phone": "080-23330300",
+    "email": "customercare@bescom.in",
+    "portal_url": "https://bescom.karnataka.gov.in/"
+  }
+]
+

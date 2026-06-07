@@ -1,0 +1,15 @@
+Facts:
+- Department: BWSSB
+- Sub-category: leak
+- Location: Koramangala 6th Block, Bengaluru
+- Duration: 5 days
+- Impact: water wastage and road flooding
+
+Style sample:
+Subject: Request for urgent action on water pipeline leakage in Koramangala 6th Block
+
+Respected Sir/Madam,
+I wish to bring to your notice a major water pipeline leakage in Koramangala 6th Block, Bengaluru, persisting for the last five days. The leak has caused significant water loss and inconvenience to residents.
+Kindly arrange immediate repair and preventive inspection in this area.
+Thank you.
+

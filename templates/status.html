@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Status | GrievEase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="topbar" role="banner">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand" aria-label="GrievEase — Home">GrievEase</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{{ url_for('index') }}" data-i18n="nav_home">Home</a>
+                <a href="{{ url_for('departments') }}" data-i18n="nav_departments">Departments</a>
+                <a href="{{ url_for('status') }}" aria-current="page" data-i18n="nav_status">Track Status</a>
+                <a href="{{ url_for('public_board') }}" data-i18n="nav_public">Public Board</a>
+            </nav>
+            {% include '_nav_lang.html' %}
+            <a class="btn btn-cta btn-sm" href="{{ url_for('complaint') }}" data-i18n="nav_raise">Raise Complaint</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <div class="page-header">
+            <div class="container">
+                <span class="badge badge-blue">Track Grievance</span>
+                <h1>Follow your complaint progress.</h1>
+                <p>Enter a complaint ID to view department routing, urgency level, quality score, and predicted resolution timeline.</p>
+            </div>
+        </div>
+
+        <div class="container status-page">
+            <div class="status-layout">
+
+                <!-- ── MAIN STATUS CARD ────────────────── -->
+                <section class="status-card" aria-label="Complaint status lookup">
+
+                    <form id="status-lookup-form" aria-label="Look up complaint status">
+                        <div class="field" style="margin-bottom:8px">
+                            <label for="status-complaint-id">Complaint ID</label>
+                        </div>
+                        <div class="status-search-row">
+                            <input
+                                id="status-complaint-id"
+                                type="text"
+                                class="input"
+                                placeholder="Enter your complaint ID (UUID format)"
+                                required
+                                aria-required="true"
+                                aria-describedby="status-lookup-message"
+                            >
+                            <button type="submit" class="btn btn-primary" aria-label="Fetch complaint status">
+                                Fetch Status
+                            </button>
+                        </div>
+                        <div class="form-note" id="status-lookup-message" role="status" aria-live="polite">
+                            Enter a complaint ID to fetch live status.
+                        </div>
+                    </form>
+
+                    <!-- Result (hidden until fetched) -->
+                    <div id="status-result" class="hidden" aria-live="polite">
+
+                        <div class="status-result-head">
+                            <div>
+                                <h2 id="status-subject">—</h2>
+                                <p id="status-meta">—</p>
+                            </div>
+                            <span class="status-pill" role="status" aria-label="Current status: In Progress">
+                                ● In Progress
+                            </span>
+                        </div>
+
+                        <div class="status-metrics" role="list" aria-label="Complaint details">
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Complaint ID</span>
+                                <span class="metric-val" id="status-id">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Department</span>
+                                <span class="metric-val" id="status-department">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Predicted Resolution</span>
+                                <span class="metric-val" id="status-prediction">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Quality Score</span>
+                                <span class="metric-val" id="status-quality">—</span>
+                            </div>
+                        </div>
+
+                        <p class="status-office-line">
+                            <strong>Assigned office:</strong>
+                            <span id="status-office">—</span>
+                        </p>
+
+                        <div class="status-submission-panel">
+                            <div class="field">
+                                <label for="status-submission-view">View submitted complaint</label>
+                                <select id="status-submission-view" class="input">
+                                    <option value="query">Original problem description</option>
+                                    <option value="summary">Complaint summary</option>
+                                    <option value="letter">Formal complaint letter</option>
+                                </select>
+                            </div>
+                            <article class="status-submission-content" id="status-submission-content" aria-live="polite">
+                                Select an option above to read what was submitted.
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── SIDEBAR ─────────────────────────── -->
+                <aside class="status-side" aria-label="Tracking tips and quick actions">
+
+                    <div class="status-side-card">
+                        <h3>Tracking tips</h3>
+                        <ul class="info-checklist">
+                            <li>Save your complaint ID right after submission</li>
+                            <li>Use an exact ward or locality when filing</li>
+                            <li>Attach images to speed up verification</li>
+                            <li>Check the public board for area-level duplicates</li>
+                        </ul>
+                    </div>
+
+                    <div class="status-side-card">
+                        <h3>Quick actions</h3>
+                        <div class="side-actions">
+                            <a class="btn btn-primary" href="{{ url_for('complaint') }}" style="justify-content:center">Raise New Complaint</a>
+                            <a class="btn btn-ghost" href="{{ url_for('public_board') }}" style="justify-content:center">View Public Board</a>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+</body>
+</html>

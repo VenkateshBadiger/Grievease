@@ -1,0 +1,110 @@
+[
+  {
+    "department": "BESCOM",
+    "office_name": "BESCOM Customer Care (24x7)",
+    "office_address": "K.R. Circle, Bengaluru - 560001",
+    "phone": "1912",
+    "email": "customercare@bescom.in",
+    "helpline": "1912",
+    "portal_url": "https://bescom.karnataka.gov.in/",
+    "locality_keywords": [],
+    "priority": 0,
+    "source_note": "BESCOM public customer care helpline"
+  },
+  {
+    "department": "BESCOM",
+    "office_name": "BESCOM South O&M Subdivision",
+    "office_address": "4th Block, Jayanagar, Bengaluru",
+    "phone": "080-22221100",
+    "email": "customercare@bescom.in",
+    "helpline": "1912",
+    "portal_url": "https://bescom.karnataka.gov.in/",
+    "locality_keywords": ["jayanagar", "jp nagar", "btm", "banashankari", "south"],
+    "priority": 10,
+    "source_note": "Regional subdivision contact directory"
+  },
+  {
+    "department": "BESCOM",
+    "office_name": "BESCOM West O&M Subdivision",
+    "office_address": "Yeshwanthpur Circle, Bengaluru",
+    "phone": "080-23330300",
+    "email": "customercare@bescom.in",
+    "helpline": "1912",
+    "portal_url": "https://bescom.karnataka.gov.in/",
+    "locality_keywords": ["yeshwanthpur", "malleshwaram", "rajajinagar", "west", "vijayanagar"],
+    "priority": 10,
+    "source_note": "Regional subdivision contact directory"
+  },
+  {
+    "department": "BWSSB",
+    "office_name": "BWSSB Customer Care",
+    "office_address": "Cauvery Bhavan, Kempegowda Road, Bengaluru - 560009",
+    "phone": "1916",
+    "email": "cm@bwssb.kar.nic.in",
+    "helpline": "1916",
+    "portal_url": "https://bwssb.karnataka.gov.in/",
+    "locality_keywords": [],
+    "priority": 0,
+    "source_note": "BWSSB public grievance helpline"
+  },
+  {
+    "department": "BWSSB",
+    "office_name": "BWSSB West Division (Malleshwaram area)",
+    "office_address": "Malleshwaram, Bengaluru",
+    "phone": "080-23341700",
+    "email": "cm@bwssb.kar.nic.in",
+    "helpline": "1916",
+    "portal_url": "https://bwssb.karnataka.gov.in/",
+    "locality_keywords": ["malleshwaram", "mallesh", "seshadripuram", "west"],
+    "priority": 10,
+    "source_note": "BWSSB divisional office directory"
+  },
+  {
+    "department": "BWSSB",
+    "office_name": "BWSSB South East Division",
+    "office_address": "Koramangala Service Road, Bengaluru",
+    "phone": "080-25587100",
+    "email": "cm@bwssb.kar.nic.in",
+    "helpline": "1916",
+    "portal_url": "https://bwssb.karnataka.gov.in/",
+    "locality_keywords": ["koramangala", "hsr", "btm", "south east", "indiranagar"],
+    "priority": 10,
+    "source_note": "BWSSB divisional office directory"
+  },
+  {
+    "department": "BBMP",
+    "office_name": "BBMP Call Centre",
+    "office_address": "N.R. Square, Bengaluru - 560002",
+    "phone": "1533",
+    "email": "contact.central@bbmp.gov.in",
+    "helpline": "1533",
+    "portal_url": "https://bbmp.gov.in/",
+    "locality_keywords": [],
+    "priority": 0,
+    "source_note": "BBMP public grievance helpline"
+  },
+  {
+    "department": "BBMP",
+    "office_name": "BBMP East Zonal Office",
+    "office_address": "Old Madras Road, Bengaluru",
+    "phone": "080-22975800",
+    "email": "contact.central@bbmp.gov.in",
+    "helpline": "1533",
+    "portal_url": "https://bbmp.gov.in/",
+    "locality_keywords": ["indiranagar", "mahadevapura", "east", "whitefield", "marathahalli"],
+    "priority": 10,
+    "source_note": "BBMP zonal office directory"
+  },
+  {
+    "department": "BBMP",
+    "office_name": "BBMP South Zone Office",
+    "office_address": "Jayanagar, Bengaluru",
+    "phone": "080-26570000",
+    "email": "contact.central@bbmp.gov.in",
+    "helpline": "1533",
+    "portal_url": "https://bbmp.gov.in/",
+    "locality_keywords": ["jayanagar", "banashankari", "south", "jp nagar"],
+    "priority": 10,
+    "source_note": "BBMP zonal office directory"
+  }
+]

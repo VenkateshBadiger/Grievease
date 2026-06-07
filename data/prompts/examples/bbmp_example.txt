@@ -1,0 +1,15 @@
+Facts:
+- Department: BBMP
+- Sub-category: pothole
+- Location: Indiranagar 100 Feet Road, Bengaluru
+- Duration: 3 weeks
+- Impact: vehicle damage and accident risk
+
+Style sample:
+Subject: Urgent pothole repair request on Indiranagar 100 Feet Road
+
+Respected Sir/Madam,
+I would like to report a large pothole on Indiranagar 100 Feet Road, Bengaluru, which has remained unattended for nearly three weeks. The road condition is causing traffic disruption and poses a serious accident risk.
+I request immediate road repair and safety measures in this stretch.
+Thank you.
+

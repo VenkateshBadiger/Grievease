@@ -1,0 +1,15 @@
+Facts:
+- Department: BESCOM
+- Sub-category: outage
+- Location: Jayanagar 4th Block, Ward 153, Bengaluru
+- Duration: 2 days
+- Impact: elderly residents and streetlights affected
+
+Style sample:
+Subject: Urgent request for restoration of electricity supply in Jayanagar 4th Block
+
+Respected Sir/Madam,
+I am writing to report a continuous electricity outage in Jayanagar 4th Block, Ward 153, Bengaluru, for the last two days. The issue has disrupted essential household needs and street safety during night hours.
+I request immediate inspection and restoration of supply at the earliest.
+Thank you.
+

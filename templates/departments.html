@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | GrievEase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="topbar" role="banner">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand" aria-label="GrievEase — Home">GrievEase</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{{ url_for('index') }}" data-i18n="nav_home">Home</a>
+                <a href="{{ url_for('departments') }}" aria-current="page" data-i18n="nav_departments">Departments</a>
+                <a href="{{ url_for('status') }}" data-i18n="nav_status">Track Status</a>
+                <a href="{{ url_for('public_board') }}" data-i18n="nav_public">Public Board</a>
+            </nav>
+            {% include '_nav_lang.html' %}
+            <a class="btn btn-cta btn-sm" href="{{ url_for('complaint') }}" data-i18n="nav_raise">Raise Complaint</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <div class="page-header">
+            <div class="container">
+                <span class="badge badge-blue">Departments & Services</span>
+                <h1>Find the right office before you file.</h1>
+                <p>Browse the main grievance categories, understand what each department handles, and open their official website directly from here.</p>
+            </div>
+        </div>
+
+        <div class="container dept-page">
+            <div class="dept-grid" role="list" aria-label="Government departments">
+
+                <!-- BESCOM -->
+                <article class="dept-card" role="listitem">
+                    <div class="dept-icon" aria-hidden="true">E</div>
+                    <div>
+                        <h2 class="dept-name">BESCOM</h2>
+                        <p class="dept-sub">Bangalore Electricity Supply Company</p>
+                        <p class="dept-desc">Best for power cuts, excess billing, meter complaints, low voltage issues, and streetlight-related grievances across Bengaluru.</p>
+                        <ul class="dept-list" aria-label="What BESCOM handles">
+                            <li>Billing disputes and unusual bill increases</li>
+                            <li>Power outage and voltage fluctuation complaints</li>
+                            <li>Streetlight faults and meter-related issues</li>
+                        </ul>
+                        <div class="dept-actions">
+                            <a class="btn btn-ghost btn-sm" href="https://bescom.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open BESCOM official website in a new tab">Official Website ↗</a>
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('complaint') }}?service=electricity" aria-label="Raise an electricity complaint via GrievEase">Raise Electricity Complaint</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BWSSB -->
+                <article class="dept-card" role="listitem">
+                    <div class="dept-icon" aria-hidden="true">W</div>
+                    <div>
+                        <h2 class="dept-name">BWSSB</h2>
+                        <p class="dept-sub">Bangalore Water Supply & Sewerage Board</p>
+                        <p class="dept-desc">Use this for water leakage, broken pipelines, drainage overflow, sewage issues, and water supply interruptions in Bengaluru.</p>
+                        <ul class="dept-list" aria-label="What BWSSB handles">
+                            <li>Water leakage and broken pipeline complaints</li>
+                            <li>Drainage, sewage, and overflow issues</li>
+                            <li>Low pressure or interrupted water supply</li>
+                        </ul>
+                        <div class="dept-actions">
+                            <a class="btn btn-ghost btn-sm" href="https://bwssb.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open BWSSB official website in a new tab">Official Website ↗</a>
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('complaint') }}?service=water" aria-label="Raise a water complaint via GrievEase">Raise Water Complaint</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BBMP -->
+                <article class="dept-card" role="listitem">
+                    <div class="dept-icon" aria-hidden="true">M</div>
+                    <div>
+                        <h2 class="dept-name">BBMP</h2>
+                        <p class="dept-sub">Bruhat Bengaluru Mahanagara Palike</p>
+                        <p class="dept-desc">Use this for roads, potholes, garbage collection delays, sanitation issues, and other local civic maintenance complaints.</p>
+                        <ul class="dept-list" aria-label="What BBMP handles">
+                            <li>Pothole, road damage, and local street issues</li>
+                            <li>Garbage collection and sanitation complaints</li>
+                            <li>General municipality-related grievances</li>
+                        </ul>
+                        <div class="dept-actions">
+                            <a class="btn btn-ghost btn-sm" href="https://bbmp.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open BBMP official website in a new tab">Official Website ↗</a>
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('complaint') }}?service=municipality" aria-label="Raise a municipality complaint via GrievEase">Raise Municipality Complaint</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+</body>
+</html>

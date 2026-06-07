@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise Complaint | GrievEase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="topbar" role="banner">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand" aria-label="GrievEase — Home">GrievEase AI</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{{ url_for('index') }}" data-i18n="nav_home">Home</a>
+                <a href="{{ url_for('departments') }}" data-i18n="nav_departments">Departments</a>
+                <a href="{{ url_for('status') }}" data-i18n="nav_status">Track Status</a>
+                <a href="{{ url_for('public_board') }}" data-i18n="nav_public">Public Board</a>
+            </nav>
+            {% include '_nav_lang.html' %}
+        </div>
+    </header>
+
+    <main id="main-content" class="container complaint-page">
+        <div class="complaint-layout">
+
+            <!-- ── MAIN COLUMN ─────────────────────────── -->
+            <section class="complaint-col-main">
+
+                <!-- Form card -->
+                <div class="form-card">
+                    <h2 data-i18n="form_describe">Describe your problem</h2>
+                    <p class="form-subtitle" data-i18n="form_subtitle">Tell GrievEase your issue in plain words — we identify the exact authority, required documents, urgency, and filing process.</p>
+
+                    <form id="grievance-form" class="form-grid" aria-label="Grievance submission form">
+
+                        <!-- Problem description -->
+                        <div class="field">
+                            <label for="problem"><span data-i18n="form_problem">Problem description</span> <span aria-hidden="true" style="color:var(--orange-500)">*</span></label>
+                            <textarea
+                                id="problem"
+                                name="problem"
+                                class="input"
+                                rows="4"
+                                placeholder="e.g. My electricity bill is unusually high for the past two months and I want to raise a complaint..."
+                                required
+                                aria-required="true"
+                                aria-describedby="problem-hint"
+                            ></textarea>
+                            <span class="field-hint" id="problem-hint">Describe in as much detail as possible for better AI accuracy.</span>
+                        </div>
+
+                        <!-- Location + Generate -->
+                        <div class="form-row-2">
+                            <div class="field">
+                                <label for="location"><span data-i18n="form_location">Location / area</span> <span aria-hidden="true" style="color:var(--orange-500)">*</span></label>
+                                <input
+                                    id="location"
+                                    name="location"
+                                    type="text"
+                                    class="input"
+                                    placeholder="Enter area, ward, or nearby landmark"
+                                    list="location-suggestions"
+                                    required
+                                    aria-required="true"
+                                >
+                                <datalist id="location-suggestions"></datalist>
+                            </div>
+                            <div class="field" style="align-self:end">
+                                <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" style="width:100%" data-i18n="form_generate">
+                                    Generate Draft
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Language + Image upload -->
+                        <div class="form-row-equal">
+                            <div class="field">
+                                <label for="preferred-language" data-i18n="form_output_lang">Complaint language</label>
+                                <select id="preferred-language" name="preferred_language" class="input" aria-describedby="output-lang-hint">
+                                    <option value="en">English (default)</option>
+                                    <option value="hi">हिन्दी — Hindi</option>
+                                    <option value="kn">ಕನ್ನಡ — Kannada</option>
+                                </select>
+                                <span class="field-hint" id="output-lang-hint">Draft letter, summary, steps, and tips will be generated in this language.</span>
+                            </div>
+                            <div class="field">
+                                <label data-i18n="form_attach">Attach image (optional)</label>
+                                <label class="file-input-wrapper" aria-label="Upload image of the issue">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span id="file-label-text">Upload photo (PNG, JPG, WebP)</span>
+                                    <input id="issue-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload image of the issue">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Public toggle + Submit -->
+                        <div class="form-row-actions">
+                            <label class="checkbox-row">
+                                <input id="is-public" name="is_public" type="checkbox">
+                                <span data-i18n="form_public">Make this grievance visible on public board</span>
+                            </label>
+                            <button type="button" id="save-btn" class="btn btn-ghost" disabled aria-label="Submit grievance after generating draft" data-i18n="form_submit">
+                                Submit Grievance
+                            </button>
+                        </div>
+
+                        <input id="service" name="service" type="hidden" value="{{ preselected_category or '' }}">
+                    </form>
+
+                    <div class="form-note" id="status-text" role="status" aria-live="polite">
+                        Describe your issue above and click Generate Draft to begin.
+                    </div>
+                </div>
+
+                <!-- ── RESULT OUTPUT ─────────────────── -->
+                <div id="chat-output" class="chat-area hidden" aria-live="polite" aria-atomic="false">
+                    <div class="user-bubble" id="user-problem" aria-label="Your submitted problem">Your issue will appear here.</div>
+
+                    <div class="ai-header">
+                        <div class="ai-avatar" aria-hidden="true">AI</div>
+                        <div class="ai-meta">
+                            <strong>GrievEase Assistant</strong>
+                            <span>Structured complaint guidance</span>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+
+                        <!-- Metrics grid -->
+                        <div class="metrics-grid" role="list" aria-label="Complaint analysis results">
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Category</span>
+                                <span class="metric-val" id="category">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Type</span>
+                                <span class="metric-val" id="complaint-type">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Urgency</span>
+                                <span class="metric-val" id="urgency">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Department</span>
+                                <span class="metric-val" id="department">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Sub-category</span>
+                                <span class="metric-val" id="sub-category">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Input language</span>
+                                <span class="metric-val" id="language-detected">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label" data-i18n="metric_output_lang">Output language</span>
+                                <span class="metric-val" id="output-language">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Quality score</span>
+                                <span class="metric-val" id="quality-score">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Est. resolution</span>
+                                <span class="metric-val" id="eta-days">—</span>
+                            </div>
+                            <div class="metric-tile" role="listitem">
+                                <span class="metric-label">Duplicate check</span>
+                                <span class="metric-val" id="duplicate-status">—</span>
+                            </div>
+                            <div class="metric-tile span-3" role="listitem">
+                                <span class="metric-label">Relevant Office</span>
+                                <span class="metric-val" id="office-name">—</span>
+                                <p class="metric-sub" id="office-location">—</p>
+                                <p class="metric-sub" id="office-phone">—</p>
+                                <p class="metric-sub" id="office-email">—</p>
+                                <p class="metric-sub" id="office-note">—</p>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Complaint summary -->
+                        <div class="result-section">
+                            <span class="result-section-label">Complaint Summary</span>
+                            <h3 id="complaint-subject">—</h3>
+                            <p class="result-text" id="summary">—</p>
+                            <p class="result-text" id="quality-feedback" style="margin-top:8px;font-size:.85rem;color:var(--muted)">—</p>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Complaint draft -->
+                        <div class="result-section">
+                            <span class="result-section-label" data-i18n="draft_label">Complaint Draft</span>
+                            <p class="field-hint" style="margin-top:0;margin-bottom:12px" data-i18n="draft_hint">Formal letter ready to copy or download as PDF</p>
+                            <article class="complaint-letter" id="complaint-letter" aria-label="Formatted complaint letter">
+                                <div class="letter-block">
+                                    <div class="letter-row"><span class="letter-label" id="letter-label-to">To:</span><div class="letter-value" id="letter-to">—</div></div>
+                                    <div class="letter-row"><span class="letter-label" id="letter-label-from">From:</span><div class="letter-value" id="letter-from">—</div></div>
+                                    <div class="letter-row"><span class="letter-label" id="letter-label-date">Date:</span><div class="letter-value" id="letter-date">—</div></div>
+                                    <div class="letter-row"><span class="letter-label" id="letter-label-subject">Subject:</span><div class="letter-value letter-subject" id="letter-subject-inline">—</div></div>
+                                </div>
+                                <p class="letter-salutation" id="letter-salutation">Dear Sir/Madam,</p>
+                                <div class="letter-body result-text" id="complaint">Your complaint draft will appear here.</div>
+                                <p class="letter-closing" id="letter-closing">Yours faithfully,</p>
+                                <p class="letter-signature" id="letter-signature">[Citizen / Complainant]</p>
+                            </article>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Download PDF -->
+                        <div class="result-section download-section" id="download-section">
+                            <span class="result-section-label">Download for Submission</span>
+                            <p class="muted-copy" style="margin-bottom:14px">
+                                Save a PDF copy of your complaint letter to upload on the official portal or submit at the office.
+                                You can attach supporting documents (ID proof, photos, bills) and they will be included in the PDF.
+                            </p>
+                            <div class="field" style="margin-bottom:14px">
+                                <label for="pdf-attachments">Supporting documents (optional)</label>
+                                <label class="file-input-wrapper" aria-label="Attach documents for PDF">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    <span id="pdf-attachments-label">Add PDF or images (max 8 files, 8 MB each)</span>
+                                    <input
+                                        id="pdf-attachments"
+                                        type="file"
+                                        name="attachments"
+                                        multiple
+                                        accept="application/pdf,image/png,image/jpeg,image/webp"
+                                        aria-label="Attach supporting documents for PDF download"
+                                    >
+                                </label>
+                                <ul id="pdf-attachments-list" class="attachment-list" aria-live="polite"></ul>
+                            </div>
+                            <button type="button" id="download-pdf-btn" class="btn btn-primary" disabled aria-label="Download complaint as PDF">
+                                Download Complaint PDF
+                            </button>
+                            <p class="form-note" id="download-pdf-note" style="margin-top:12px;background:none;border:none;padding:0">
+                                Generate a draft first to enable download.
+                            </p>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Required documents -->
+                        <div class="result-section">
+                            <span class="result-section-label">Required Documents</span>
+                            <div id="documents" class="doc-grid"></div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Filing steps -->
+                        <div class="result-section">
+                            <span class="result-section-label">Steps to File</span>
+                            <ol id="steps" class="step-list"></ol>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Tips -->
+                        <div class="result-section">
+                            <span class="result-section-label">Helpful Tips</span>
+                            <ul id="tips" class="tip-list"></ul>
+                        </div>
+
+                        <!-- CTA band -->
+                        <div class="cta-band">
+                            <h3>What's next?</h3>
+                            <p>Open the official portal, check the tutorial, or visit the office listed above for follow-up.</p>
+                            <div class="cta-actions">
+                                <a id="website-button" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Visit Official Portal</a>
+                                <a id="tutorial-button" class="btn btn-ghost" href="#">View Tutorial Steps</a>
+                            </div>
+                            <p class="form-note" id="tutorial-note" style="margin-top:12px;background:none;border:none;padding:0"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── SIDEBAR ──────────────────────────────── -->
+            <aside class="complaint-col-side" aria-label="Quick links and guidance">
+
+                <div class="sidebar-card">
+                    <h3>Quick Services</h3>
+                    <div class="quick-services-list">
+                        <button
+                            class="quick-service"
+                            data-problem="My electricity bill is much higher than usual and I need help raising a complaint."
+                            data-location="Bengaluru"
+                            data-service="Electricity"
+                            aria-label="Pre-fill electricity complaint"
+                        >
+                            <span class="quick-service-icon" aria-hidden="true">E</span>
+                            Electricity Bill / Power Issue
+                        </button>
+                        <button
+                            class="quick-service"
+                            data-problem="There is a water leakage in front of my house and water is flowing on the road."
+                            data-location="Bengaluru"
+                            data-service="Water"
+                            aria-label="Pre-fill water complaint"
+                        >
+                            <span class="quick-service-icon" aria-hidden="true">W</span>
+                            Water Leakage / Supply
+                        </button>
+                        <button
+                            class="quick-service"
+                            data-problem="Garbage has not been collected for several days in my area."
+                            data-location="Bengaluru"
+                            data-service="Roads/Garbage"
+                            aria-label="Pre-fill municipality complaint"
+                        >
+                            <span class="quick-service-icon" aria-hidden="true">M</span>
+                            Garbage / Roads / Potholes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>What you'll get</h3>
+                    <ul class="info-checklist" aria-label="Features of the AI complaint generator">
+                        <li>A formal, ready-to-submit complaint draft</li>
+                        <li>The relevant government office and location</li>
+                        <li>Supporting documents checklist</li>
+                        <li>Step-by-step filing instructions</li>
+                        <li>Portal tutorial when available</li>
+                        <li>Estimated resolution timeline</li>
+                    </ul>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

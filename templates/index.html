@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrievEase — AI-Powered Civic Grievance Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="topbar" role="banner">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand" aria-label="GrievEase — Home">GrievEase</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{{ url_for('index') }}" aria-current="page" data-i18n="nav_home">Home</a>
+                <a href="{{ url_for('departments') }}" data-i18n="nav_departments">Departments</a>
+                <a href="{{ url_for('status') }}" data-i18n="nav_status">Track Status</a>
+                <a href="{{ url_for('public_board') }}" data-i18n="nav_public">Public Board</a>
+            </nav>
+            {% include '_nav_lang.html' %}
+            <a class="btn btn-cta btn-sm" href="{{ url_for('complaint') }}" data-i18n="nav_raise">Raise Complaint</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ── HERO ───────────────────────────────────────── -->
+        <section class="hero" aria-label="Introduction">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-eyebrow">
+                        <span class="badge badge-blue" data-i18n="hero_badge">AI civic grievance assistant</span>
+                        <span class="hero-location" data-i18n="hero_location">Built for Bengaluru</span>
+                    </div>
+
+                    <h1>
+                        <span data-i18n="hero_title_1">From your problem to a</span>
+                        <em data-i18n="hero_title_em">ready-to-file letter</em>
+                    </h1>
+
+                    <p class="hero-lead" data-i18n="hero_lead">
+                        Describe your issue once. GrievEase finds the right department, lists the documents you need, and drafts a formal complaint letter you can copy or download as PDF.
+                    </p>
+
+                    <ul class="hero-features" aria-label="Key features">
+                        <li>
+                            <span class="hero-feature-icon" aria-hidden="true">1</span>
+                            <div>
+                                <strong data-i18n="hero_feat1_title">Smart routing</strong>
+                                <span data-i18n="hero_feat1_desc">Maps to BESCOM, BWSSB, or BBMP with office details.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="hero-feature-icon" aria-hidden="true">2</span>
+                            <div>
+                                <strong data-i18n="hero_feat2_title">Formal letter draft</strong>
+                                <span data-i18n="hero_feat2_desc">To, From, Subject, and body — formatted like official mail.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="hero-feature-icon" aria-hidden="true">3</span>
+                            <div>
+                                <strong data-i18n="hero_feat3_title">English, Hindi, or Kannada</strong>
+                                <span data-i18n="hero_feat3_desc">Generate the full draft in the language you choose.</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="hero-lang-row" aria-label="Supported complaint languages">
+                        <span class="hero-lang-label" data-i18n="hero_lang_label">Draft in</span>
+                        <span class="hero-lang-chip">English</span>
+                        <span class="hero-lang-chip">हिन्दी</span>
+                        <span class="hero-lang-chip">ಕನ್ನಡ</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-cta btn-lg" href="{{ url_for('complaint') }}" data-i18n="hero_cta_primary">Draft my complaint</a>
+                        <a class="btn btn-ghost btn-lg" href="{{ url_for('status') }}" data-i18n="hero_cta_secondary">Track status</a>
+                    </div>
+                    <p class="hero-footnote" data-i18n="hero_footnote">Free demo · No account required · Typical draft in under a minute</p>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-preview-stack">
+                        <div class="hero-float-dept">
+                            <span class="hero-float-dept-icon">M</span>
+                            <div>
+                                <strong data-i18n="hero_mock_dept_label">Routed to</strong>
+                                <span>BBMP — Garbage</span>
+                            </div>
+                        </div>
+
+                        <article class="hero-letter-preview">
+                            <div class="hero-letter-preview-top">
+                                <span class="hero-letter-ready" data-i18n="hero_mock_ready">Draft ready</span>
+                                <span class="hero-letter-lang">EN</span>
+                            </div>
+                            <div class="hero-letter-fields">
+                                <p><span data-i18n="hero_mock_to">To</span> BBMP, Ward office</p>
+                                <p><span data-i18n="hero_mock_from">From</span> <span data-i18n="hero_mock_citizen">Citizen</span> · Mathekere</p>
+                                <p><span data-i18n="hero_mock_date">Date</span> 22 May 2026</p>
+                                <p class="hero-letter-subject-line"><span data-i18n="hero_mock_subject">Subject</span> Uncollected garbage near residence</p>
+                            </div>
+                            <p class="hero-letter-body" data-i18n="hero_mock_body">
+                                I request immediate clearance of accumulated waste at the corner of 8th Main, as it is causing inconvenience to residents…
+                            </p>
+                            <div class="hero-letter-preview-foot">
+                                <span class="hero-preview-pill" data-i18n="hero_mock_docs">4 documents listed</span>
+                                <span class="hero-preview-pill hero-preview-pill-accent" data-i18n="hero_mock_pdf">PDF download</span>
+                            </div>
+                        </article>
+
+                        <div class="hero-float-route">
+                            <span class="hero-route-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero_mock_route">BESCOM · BWSSB · BBMP supported</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── HOW IT WORKS ───────────────────────────────── -->
+        <section class="steps-section" aria-labelledby="steps-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge badge-blue">How It Works</span>
+                    <h2 id="steps-title">Five steps to resolution</h2>
+                    <p>From describing your issue to filing it — GrievEase handles the complexity so you don't have to.</p>
+                </div>
+
+                <ol class="steps-track" aria-label="Resolution steps">
+                    <li class="step-node">
+                        <div class="step-num" aria-hidden="true">1</div>
+                        <h3>Start Your Complaint</h3>
+                        <p>Open the form and describe your issue in plain words.</p>
+                    </li>
+                    <li class="step-node">
+                        <div class="step-num" aria-hidden="true">2</div>
+                        <h3>Describe the Issue</h3>
+                        <p>Explain the problem along with your area and location.</p>
+                    </li>
+                    <li class="step-node featured" aria-label="Step 3 (AI Mapping) — highlighted">
+                        <div class="step-num" aria-hidden="true">3</div>
+                        <h3>AI Mapping</h3>
+                        <p>System identifies the right department, office, and urgency.</p>
+                    </li>
+                    <li class="step-node">
+                        <div class="step-num" aria-hidden="true">4</div>
+                        <h3>Document Guidance</h3>
+                        <p>Get a checklist of supporting documents before filing.</p>
+                    </li>
+                    <li class="step-node">
+                        <div class="step-num" aria-hidden="true">5</div>
+                        <h3>Portal Tutorial</h3>
+                        <p>Walkthrough links for the mapped government website.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ── SUPPORTED SERVICES ─────────────────────────── -->
+        <section class="services-section" aria-labelledby="services-title">
+            <div class="container">
+                <div class="services-grid">
+                    <article class="services-intro-card">
+                        <span class="badge">Supported Departments</span>
+                        <h2 id="services-title">One clean entry point for city grievances.</h2>
+                        <p>Start with the problem — let GrievEase map it to the right authority and show you the exact documents and filing path.</p>
+                    </article>
+
+                    <article class="service-mini-card">
+                        <div class="service-mini-icon" aria-hidden="true">E</div>
+                        <h3>Electricity — BESCOM</h3>
+                        <p>Billing disputes, power cuts, meter faults, and streetlight complaints.</p>
+                    </article>
+
+                    <article class="service-mini-card">
+                        <div class="service-mini-icon" aria-hidden="true">W</div>
+                        <h3>Water — BWSSB</h3>
+                        <p>Leakage, broken pipelines, sewage overflow, and supply issues.</p>
+                    </article>
+
+                    <article class="service-mini-card">
+                        <div class="service-mini-icon" aria-hidden="true">M</div>
+                        <h3>Municipality — BBMP</h3>
+                        <p>Roads, potholes, garbage collection, and local civic maintenance.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+</body>
+</html>

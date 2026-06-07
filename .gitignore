@@ -1,0 +1,11 @@
+.env
+.venv/
+.venv-mac/
+__pycache__/
+*.pyc
+instance/
+uploads/
+chroma/
+grievease.db
+*.db
+
